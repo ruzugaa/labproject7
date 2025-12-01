@@ -1,0 +1,29 @@
+mvl = "movielist.txt"
+mol = "moviesonebyone.txt"
+try:
+    with open (mvl, "r") as file:
+        movies_list = eval(file.read())
+except SyntaxError:
+    movies_list = []
+def add_movie(movies_list):
+    new_movie = input("What movie do you want to add... ")
+    print("Now also add a duration minute and a movie id")
+    duration_minute = float(input("duration minute... "))
+    movie_id = input("movie id... ")
+    one_movie_listnc = [(movie_id, new_movie, duration_minute), []]
+    movies_list += one_movie_listnc
+    with open (mvl, "w") as file:
+        file.write(f"{movies_list}")
+    print(f"{new_movie} is successfully added to the movies list.  ")
+flag = True
+while flag:
+    main_quest = int(input("""what do you want to do? (express by number)
+                   1 - add movie
+                   2 - add showtime
+                   3 - sell tickets
+                   4 - display all movies
+    ...  """))
+    if main_quest == 1:
+        add_movie(movies_list)
+    elif main_quest == 2:
+        pass
